@@ -24,14 +24,27 @@ DataSetIQ is designed to be deployed as two decoupled services:
 
 ---
 
-## Step 2: Deploy Frontend Client (Vercel)
+## Step 2: Deploy Frontend Client (Vercel or Netlify)
 
+### Option A: Deploying to Netlify
+1. With the `netlify.toml` file included in the repository root, Netlify automatically detects the configuration.
+2. In Netlify Dashboard:
+   - Click **Add new site** → **Import an existing project**.
+   - Select your GitHub repository.
+   - Set **Base directory**: `client`
+   - Set **Build command**: `npm run build`
+   - Set **Publish directory**: `.next`
+3. Add Environment Variable:
+   - `NEXT_PUBLIC_API_URL`: Set to your deployed backend URL from Step 1 (e.g., `https://datasetiq-server.onrender.com`).
+4. Click **Deploy site**.
+
+### Option B: Deploying to Vercel
 1. Go to [Vercel Dashboard](https://vercel.com/dashboard) and click **Add New...** → **Project**.
 2. Import your GitHub repository.
 3. Set the **Root Directory** to `client`.
 4. Add Environment Variables:
    - `NEXT_PUBLIC_API_URL`: Set to your deployed server URL from Step 1 (e.g., `https://datasetiq-server.onrender.com`).
-5. Click **Deploy**. Note your final Vercel frontend URL (e.g., `https://datasetiq.vercel.app`).
+5. Click **Deploy**. Note your final frontend URL (e.g., `https://datasetiq.netlify.app` or `https://datasetiq.vercel.app`).
 
 ---
 
