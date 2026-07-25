@@ -23,8 +23,6 @@
 | :---: | :---: | :---: |
 | ![Main Scope Input](./docs/screenshots/overview.png) | ![Dataset & Algorithm Recommendations](./docs/screenshots/results.png) | ![Implementation Roadmap](./docs/screenshots/roadmap.png) |
 
-> *Note: Place screenshots of the running application inside the `./docs/screenshots/` folder (`overview.png`, `results.png`, `roadmap.png`).*
-
 ---
 
 ## Features
