@@ -1,79 +1,185 @@
 # 🎯 DataSetIQ — AI Dataset Recommendation Engine
 
-DataSetIQ is an AI-powered dataset recommendation and project scoping engine. Give it a machine learning or data science project idea (e.g., *"Predict house prices"* or *"Customer churn prediction"*), and it instantly generates a structured, end-to-end project guide:
-- **📊 Datasets**: 2-3 real-world datasets with source links + optional live Kaggle API dataset search
-- **🤖 Algorithms**: 5-8 recommended ML/DL algorithms suited for the task
-- **🧹 Data Preprocessing & Feature Engineering**: Actionable cleaning & feature creation ideas
-- **📈 Evaluation Metrics & Visual Charts**: Recharts horizontal model suitability bar chart & roadmap milestone donut chart
-- **🗺️ Interactive Roadmap**: Step-by-step milestone checklist with completion states
-- **💼 Resume Experience Bullets**: AI-generated action verb + outcome bullet point generator
-- **📄 GitHub README Generator**: One-click production-grade `README.md` generator
-- **⬇️ Exports**: Export recommendation summaries directly as Markdown (`.md`) or PDF (`.pdf`)
+> **DataSetIQ** is an AI-powered project planning and dataset recommendation engine built for data scientists, machine learning engineers, and researchers. Provide any machine learning or data science project idea (e.g., *"Customer Churn Prediction"*, *"Real-time Financial Fraud Detection"*), and DataSetIQ generates a structured, production-ready project blueprint in seconds.
 
 ---
 
-## 🛠 Tech Stack
+## ✨ Features
 
-- **Frontend (`client/`)**: Next.js 14+ (App Router), TypeScript, Tailwind CSS, Recharts, jsPDF, Lucide React
-- **Backend (`server/`)**: Node.js + Express, TypeScript, Zod validation, OpenAI SDK (`gpt-4o-mini`), Express Rate Limit, Kaggle API integration
-- **Caching**: Local sample cache for instant demo responses without hitting OpenAI API
-
----
-
-## 🔌 Backend API Routes
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `POST` | `/api/recommend` | Main AI recommendation generator endpoint |
-| `GET` | `/api/kaggle-search?q=<query>` | Optional live search of public Kaggle datasets via Kaggle API |
-| `POST` | `/api/resume-bullets` | Generates 3 resume bullet points from recommendation |
-| `POST` | `/api/generate-readme` | Generates complete GitHub `README.md` markdown text |
+- 📊 **Curated Dataset Recommendations**: Recommends real-world datasets complete with direct download links, dataset size, license, and key features.
+- 🔍 **Live Kaggle API Dataset Search**: Real-time integration with Kaggle's public dataset registry to search and attach live Kaggle datasets.
+- 🤖 **ML/DL Algorithm Selection**: Ranked algorithm suggestions tailored to problem type (classification, regression, NLP, computer vision, time-series) with pros/cons and implementation guidance.
+- 🧹 **Preprocessing & Feature Engineering**: Practical data cleaning steps, missing value strategies, encoding techniques, and domain-specific feature creation ideas.
+- 📈 **Interactive Visual Analytics**:
+  - Recharts horizontal bar chart showing model suitability scores.
+  - Interactive roadmap milestone donut chart tracking project completion.
+- 🗺️ **Step-by-step Project Roadmap**: Interactive checklist mapping project milestones from data acquisition to deployment.
+- 💼 **AI Resume Experience Generator**: Generates high-impact action-verb + outcome bullet points ready for your resume.
+- 📄 **GitHub README Generator**: One-click generation of a production-grade GitHub `README.md` for your machine learning project.
+- ⬇️ **Export Capabilities**: Export full project plans into clean Markdown (`.md`) or PDF (`.pdf`) documents.
+- ⚡ **Offline Demo Cache**: Includes pre-cached sample responses so the application functions seamlessly even without API key configuration.
 
 ---
 
-## 🚀 Setup & Local Development
+## 🖼️ Screenshots
 
-### 1. Install Dependencies
+> *Below are UI previews of the DataSetIQ Mission Control dashboard.*
 
-**Backend Server:**
+```
++-----------------------------------------------------------------------------------+
+|  DataSetIQ  |  AI Project Planner & Mission Control               [ Dark Mode ]  |
++-----------------------------------------------------------------------------------+
+|  [ Input Project Idea: "Predict House Prices with Geospatial & Market Features" ] |
+|  [ Generate Project Blueprint ]  [ Try Sample: Fraud Detection ]                   |
++-----------------------------------------------------------------------------------+
+|  [ Overview ]  [ Datasets (3) ]  [ Algorithms (6) ]  [ Preprocessing ]  [ Roadmap ]|
+|                                                                                   |
+|  +-------------------------------------+  +------------------------------------+  |
+|  | Algorithm Suitability (%)           |  | Roadmap Milestone Completion       |  |
+|  | XGBoost           [========] 95%    |  | [Chart: 4/7 Milestones Completed]  |  |
+|  | Random Forest     [======  ] 85%    |  +------------------------------------+  |
+|  | LightGBM          [========] 92%    |                                          |  |
+|  +-------------------------------------+                                          |  +-----------------------------------------------------------------------------------+
+```
+
+*(Placeholders for actual screenshot images)*
+- **Dashboard Overview**: `docs/screenshots/dashboard-overview.png`
+- **Dataset & Kaggle Search**: `docs/screenshots/datasets-search.png`
+- **Interactive Roadmap**: `docs/screenshots/roadmap-checklist.png`
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend (`/client`)
+- **Framework**: Next.js 14+ (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS & Lucide Icons
+- **Data Visualization**: Recharts
+- **Export Utility**: jsPDF
+- **HTTP Client**: Native Fetch API / Custom REST utility
+
+### Backend (`/server`)
+- **Runtime**: Node.js & Express
+- **Language**: TypeScript
+- **AI Engine**: OpenAI SDK (`gpt-4o-mini`) / Google Gemini API integration
+- **Validation**: Zod schema validation
+- **Rate Limiting**: `express-rate-limit`
+- **External APIs**: Kaggle API (via optional CLI/REST credentials)
+
+---
+
+## 📁 Project Structure
+
+```
+DataSetIQ/
+├── client/                     # Next.js Frontend Application
+│   ├── app/                    # Next.js App Router pages and layout
+│   │   ├── globals.css         # Tailwind & global styles
+│   │   ├── layout.tsx          # Root layout
+│   │   └── page.tsx            # Main application dashboard
+│   ├── components/             # React UI Components
+│   │   ├── ProjectInput.tsx    # Search & prompt input bar
+│   │   ├── OverviewTab.tsx     # High-level summary & quick stats
+│   │   ├── DatasetsTab.tsx     # Curated datasets & live Kaggle search
+│   │   ├── AlgorithmsTab.tsx   # Model selection & algorithm comparison
+│   │   ├── PreprocessingTab.tsx# Data cleaning & feature engineering guide
+│   │   ├── EvaluationTab.tsx   # Metrics & validation strategies
+│   │   ├── RoadmapTab.tsx      # Step-by-step checklist
+│   │   ├── RecommendationCharts.tsx # Recharts visual dashboards
+│   │   └── Tabs.tsx            # Navigation tabs
+│   ├── lib/                    # Client helpers & PDF/MD export logic
+│   ├── types/                  # Shared TypeScript interfaces
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── server/                     # Express Backend API Server
+│   ├── src/
+│   │   ├── index.ts            # Express app initialization & server setup
+│   │   ├── routes/             # API Route Handlers
+│   │   │   ├── recommend.ts    # Core recommendation endpoint
+│   │   │   ├── kaggle.ts       # Kaggle dataset search endpoint
+│   │   │   ├── resume.ts       # AI Resume bullet generator
+│   │   │   └── readme.ts       # GitHub README generator endpoint
+│   │   ├── schema/             # Zod validation schemas
+│   │   ├── services/           # OpenAI / Gemini client & prompt builders
+│   │   └── data/               # Offline sample response cache
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── .gitignore                  # Root git ignore definitions
+├── .env.example                # Combined environment variable documentation
+├── DEPLOY.md                   # Production deployment guide (Vercel + Render)
+├── LICENSE                     # MIT License
+└── README.md                   # Project documentation
+```
+
+---
+
+## ⚙️ Environment Variables
+
+### Backend (`server/.env`)
+Create a `.env` file in the `server/` directory:
+
+```env
+# AI Service API Credentials (Set at least one)
+OPENAI_API_KEY=your_openai_api_key_here
+# GEMINI_API_KEY=your_gemini_api_key_here
+
+# Server Configuration
+PORT=4000
+CLIENT_ORIGIN=http://localhost:3000
+
+# Optional Infrastructure (for live Kaggle dataset search)
+KAGGLE_USERNAME=your_kaggle_username
+KAGGLE_KEY=your_kaggle_api_key
+```
+
+### Frontend (`client/.env.local`)
+Create a `.env.local` file in the `client/` directory:
+
+```env
+# Backend API Base URL
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
+
+---
+
+## 🚀 Installation & Local Development
+
+### Prerequisites
+- Node.js 18+
+- npm 9+ or yarn
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/Tarannum2504/DataSetIQ.git
+cd DataSetIQ
+```
+
+### 2. Install Dependencies
+
+**Install Server Dependencies:**
 ```bash
 cd server
 npm install
 ```
 
-**Frontend Client:**
+**Install Client Dependencies:**
 ```bash
-cd client
+cd ../client
 npm install
 ```
 
-### 2. Configure Environment Variables
+### 3. Start Development Servers
 
-**Backend (`server/.env`):**
-```env
-OPENAI_API_KEY=your_openai_api_key
-PORT=4000
-CLIENT_ORIGIN=http://localhost:3000
-
-# Optional (for live Kaggle dataset search)
-KAGGLE_USERNAME=your_kaggle_username
-KAGGLE_KEY=your_kaggle_api_key
-```
-
-**Frontend (`client/.env.local`):**
-```env
-NEXT_PUBLIC_API_URL=http://localhost:4000
-```
-
-### 3. Run Development Servers
-
-**Express Server (Port 4000):**
+**Run Backend Server (Port 4000):**
 ```bash
 cd server
 npm run dev
 ```
 
-**Next.js Client (Port 3000):**
+**Run Frontend Client (Port 3000):**
 ```bash
 cd client
 npm run dev
@@ -83,6 +189,33 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## 🌐 Production Deployment
+## 🧪 Building for Production
 
-For full production deployment instructions (deploying Express to Render/Railway and Next.js to Vercel), see [DEPLOY.md](file:///c:/Users/l/Desktop/Datasetiq/DEPLOY.md).
+To build both services for production deployment:
+
+```bash
+# Build Express Server
+cd server
+npm run build
+
+# Build Next.js Client
+cd ../client
+npm run build
+```
+
+For full deployment instructions (Vercel, Render, Railway), refer to [DEPLOY.md](file:///c:/Users/l/Desktop/Datasetiq/DEPLOY.md).
+
+---
+
+## 🔮 Future Improvements
+
+- 🤝 **HuggingFace & PapersWithCode Integration**: Expand dataset search across HuggingFace Datasets and PapersWithCode benchmarks.
+- ⚡ **Multi-Agent Validation**: Implement automated multi-agent critique to evaluate dataset leakage and algorithm suitability.
+- 🧪 **Automated Benchmark Code Generation**: Generate runnable Python / Jupyter Notebook starter code for recommended baselines.
+- 📤 **Custom Dataset Schema Ingestion**: Allow users to upload CSV sample headers to receive custom preprocessing suggestions.
+
+---
+
+## 📜 License
+
+Distributed under the MIT License. See [`LICENSE`](file:///c:/Users/l/Desktop/Datasetiq/LICENSE) for details.
