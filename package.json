@@ -1,0 +1,16 @@
+{
+  "name": "datasetiq-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DataSetIQ Monorepo - Machine Learning Project Planning & Scope Recommendation Engine",
+  "scripts": {
+    "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "lint": "npm --prefix server run lint && npm --prefix client run lint",
+    "start:server": "npm --prefix server start",
+    "start:client": "npm --prefix client start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
