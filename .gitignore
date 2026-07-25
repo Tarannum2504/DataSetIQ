@@ -1,0 +1,31 @@
+# Node dependencies
+node_modules/
+
+# Build outputs
+dist/
+.next/
+out/
+build/
+
+# Environment variables & secrets (CRITICAL FOR GITHUB PUSH)
+.env
+.env.*
+!.env.example
+!.env.local.example
+server/.env
+client/.env.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python leftovers
+__pycache__/
+*.pyc
+
+# IDE & System
+.vscode/
+.idea/
+.DS_Store

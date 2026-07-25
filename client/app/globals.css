@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0B1220;        /* deep navy-black, main background */
+  --bg-surface: #131B2E;      /* card/panel background, slightly lighter than base */
+  --bg-surface-raised: #1B2540; /* hover/active surface */
+  --border-subtle: #26314F;   /* hairline borders on cards */
+  --accent-primary: #5EEAD4;  /* teal/cyan — primary actions, active states */
+  --accent-secondary: #FBBF24; /* amber — highlights, in-progress/warning states */
+  --text-primary: #E8EDF7;    /* main text */
+  --text-muted: #8B96B3;      /* secondary text, captions */
+  --text-dim: #566082;        /* tertiary, disabled */
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-inter), sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-space-grotesk), sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono-data {
+    font-family: var(--font-ibm-plex-mono), monospace;
+  }
+}
+
+/* Technical Blueprint Grid Pattern (~40px grid) */
+.bg-blueprint-grid {
+  background-color: var(--bg-base);
+  background-image: 
+    linear-gradient(to right, rgba(38, 49, 79, 0.3) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 49, 79, 0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Custom Scrollbar for Instrument Panel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

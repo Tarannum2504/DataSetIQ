@@ -1,0 +1,270 @@
+{
+  "customer churn prediction": {
+    "projectTitle": "Customer Churn Prediction & Retention Analytics",
+    "problemType": "Classification",
+    "difficultyLevel": "Intermediate",
+    "estimatedCompletionTime": "1-2 weeks",
+    "recommendedDatasets": [
+      {
+        "name": "Telco Customer Churn",
+        "source": "Kaggle",
+        "url": "https://www.kaggle.com/datasets/blastchar/telco-customer-churn"
+      },
+      {
+        "name": "IBM Customer Churn Sample Data",
+        "source": "IBM Community",
+        "url": "https://community.ibm.com/community/user/businessanalytics/blogs/steven-xiong1/2019/03/25/customer-churn-analytics"
+      },
+      {
+        "name": "E-Commerce Customer Churn",
+        "source": "Kaggle",
+        "url": "https://www.kaggle.com/datasets/ankitverma2010/ecommerce-customer-churn-analysis-and-prediction"
+      }
+    ],
+    "algorithms": [
+      "Logistic Regression",
+      "Random Forest Classifier",
+      "XGBoost Classifier",
+      "LightGBM",
+      "Support Vector Machines (SVM)"
+    ],
+    "preprocessingSteps": [
+      "Handle missing values in total charges via median imputation",
+      "Encode categorical variables (One-Hot Encoding for multi-class, Label Encoding for binary)",
+      "Scale numerical features using StandardScaler or RobustScaler",
+      "Address class imbalance using SMOTE or random oversampling",
+      "Perform outlier detection and clipping on numerical tenure/charges"
+    ],
+    "featureEngineeringIdeas": [
+      "Tenure-to-Charge Ratio (Average Monthly Spend per Tenure)",
+      "Total Services Subscribed (Count of active add-on services)",
+      "Contract Duration Bucket (Short-term vs. Long-term customer flag)",
+      "Payment Method Risk Index based on historical churn rate",
+      "Support Ticket Frequency per Month"
+    ],
+    "evaluationMetrics": [
+      "ROC-AUC Score",
+      "F1-Score (Focus on Churn class)",
+      "Precision & Recall",
+      "Confusion Matrix",
+      "Log Loss"
+    ],
+    "visualizationSuggestions": [
+      "Correlation Heatmap of numerical features with Churn status",
+      "Tenure vs. Monthly Charges Scatter Plot colored by Churn",
+      "Churn Rate by Contract Type Bar Chart",
+      "ROC Curve & Precision-Recall Curve",
+      "SHAP Feature Importance Summary Plot"
+    ],
+    "roadmap": [
+      "Collect and load the Telco Customer Churn dataset",
+      "Perform Exploratory Data Analysis (EDA) and identify key churn drivers",
+      "Preprocess data: missing value imputation, categorical encoding, scaling",
+      "Apply feature engineering to construct tenure and service engagement ratios",
+      "Train baseline models (Logistic Regression, Random Forest, XGBoost)",
+      "Evaluate models using ROC-AUC and F1-score; select best model",
+      "Deploy interactive dashboard for churn risk scoring"
+    ]
+  },
+  "house price prediction": {
+    "projectTitle": "House Price Prediction & Real Estate Valuation",
+    "problemType": "Regression",
+    "difficultyLevel": "Beginner",
+    "estimatedCompletionTime": "1 week",
+    "recommendedDatasets": [
+      {
+        "name": "Ames Housing Dataset",
+        "source": "Kaggle",
+        "url": "https://www.kaggle.com/c/house-prices-advanced-regression-techniques"
+      },
+      {
+        "name": "California Housing Prices",
+        "source": "Scikit-Learn",
+        "url": "https://scikit-learn.org/stable/datasets/real_world.html#california-housing-dataset"
+      },
+      {
+        "name": "Boston Housing Dataset",
+        "source": "UCI ML Repository",
+        "url": "https://archive.ics.uci.edu/ml/index.php"
+      }
+    ],
+    "algorithms": [
+      "Linear Regression with Lasso/Ridge Regularization",
+      "Random Forest Regressor",
+      "Gradient Boosting Regressor (GBM)",
+      "XGBoost Regressor",
+      "CatBoost Regressor"
+    ],
+    "preprocessingSteps": [
+      "Log-transform skewed target variable (SalePrice) to achieve normal distribution",
+      "Impute missing values in LotFrontage using neighborhood medians",
+      "Target encode high-cardinality categorical features like Neighborhood",
+      "Standardize continuous numerical variables using StandardScaler",
+      "Filter extreme price and square footage outliers"
+    ],
+    "featureEngineeringIdeas": [
+      "Total Square Footage (GrLivArea + TotalBsmtSF)",
+      "Overall House Age at Sale (YrSold - YearBuilt)",
+      "Total Bathrooms (FullBath + 0.5 * HalfBath + BsmtFullBath)",
+      "Remodeled Flag (1 if YearRemodAdd > YearBuilt else 0)",
+      "Price per Square Foot by Neighborhood"
+    ],
+    "evaluationMetrics": [
+      "Root Mean Squared Error (RMSE)",
+      "Mean Absolute Error (MAE)",
+      "R-squared (R²) Score",
+      "Adjusted R-squared",
+      "Mean Absolute Percentage Error (MAPE)"
+    ],
+    "visualizationSuggestions": [
+      "Distribution Plot of SalePrice (Before vs. After Log Transformation)",
+      "Neighborhood vs. Median SalePrice Boxplots",
+      "Overall Quality vs. SalePrice Violin Plot",
+      "Actual vs. Predicted SalePrice Scatter Plot with 45-degree line",
+      "Residuals vs. Fitted Values Scatter Plot"
+    ],
+    "roadmap": [
+      "Load Ames Housing dataset and inspect feature data types",
+      "Conduct thorough EDA to analyze correlations with SalePrice",
+      "Preprocess missing values and apply target log transformation",
+      "Engineer composite features (Total SF, House Age, Total Bathrooms)",
+      "Train Ridge, Lasso, Random Forest, and XGBoost regressor models",
+      "Perform hyperparameter tuning with GridSearchCV",
+      "Evaluate model using RMSE and R-squared metrics"
+    ]
+  },
+  "sentiment analysis": {
+    "projectTitle": "Social Media & Product Review Sentiment Analysis",
+    "problemType": "NLP",
+    "difficultyLevel": "Intermediate",
+    "estimatedCompletionTime": "2 weeks",
+    "recommendedDatasets": [
+      {
+        "name": "IMDB Large Movie Review Dataset",
+        "source": "Stanford NLP",
+        "url": "https://ai.stanford.edu/~amaas/data/sentiment/"
+      },
+      {
+        "name": "Amazon Fine Food Reviews",
+        "source": "Kaggle",
+        "url": "https://www.kaggle.com/datasets/snap/amazon-fine-food-reviews"
+      },
+      {
+        "name": "Twitter US Airline Sentiment",
+        "source": "Kaggle",
+        "url": "https://www.kaggle.com/datasets/crowdflower/twitter-airline-sentiment"
+      }
+    ],
+    "algorithms": [
+      "Multinomial Naive Bayes (TF-IDF Baseline)",
+      "Logistic Regression",
+      "Bidirectional LSTM (Bi-LSTM)",
+      "BERT (Fine-tuned bert-base-uncased)",
+      "DistilBERT"
+    ],
+    "preprocessingSteps": [
+      "Lowercase text, remove URLs, HTML tags, user handles, and special characters",
+      "Tokenize sentences and strip stop words using NLTK or SpaCy",
+      "Perform Lemmatization or Stemming on text tokens",
+      "Vectorize text using TF-IDF or Word Embeddings (Word2Vec / GloVe)",
+      "Pad sequence vectors for neural network input layer"
+    ],
+    "featureEngineeringIdeas": [
+      "Text Length & Word Count per Review/Tweet",
+      "Exclamation & Question Mark Frequency ratio",
+      "Punctuation to Uppercase Ratio (measuring intensity/shouting)",
+      "VADER Sentiment Compound Polarity Score as tabular feature",
+      "N-gram collocations (Bi-grams & Tri-grams TF-IDF features)"
+    ],
+    "evaluationMetrics": [
+      "Accuracy",
+      "Macro & Weighted F1-Score",
+      "Precision & Recall per sentiment class",
+      "Confusion Matrix",
+      "Categorical Cross-Entropy Loss"
+    ],
+    "visualizationSuggestions": [
+      "Word Cloud of positive vs. negative review tokens",
+      "Sentiment Class Distribution Bar Chart",
+      "Top 20 Bi-grams Frequency Chart",
+      "Confusion Matrix Heatmap",
+      "Training & Validation Accuracy/Loss Curves across Epochs"
+    ],
+    "roadmap": [
+      "Acquire movie review / tweet sentiment dataset",
+      "Clean text: remove HTML, URLs, punctuation, and stop words",
+      "Perform EDA on review length and sentiment balance",
+      "Extract TF-IDF features and VADER sentiment scores",
+      "Train Naive Bayes baseline and fine-tune DistilBERT classifier",
+      "Evaluate performance using F1-score and Confusion Matrix",
+      "Build an interactive web text sentiment analyzer app"
+    ]
+  },
+  "image classification": {
+    "projectTitle": "Plant Disease Image Classification & Diagnosis",
+    "problemType": "Computer Vision",
+    "difficultyLevel": "Advanced",
+    "estimatedCompletionTime": "2-3 weeks",
+    "recommendedDatasets": [
+      {
+        "name": "PlantVillage Dataset",
+        "source": "Kaggle",
+        "url": "https://www.kaggle.com/datasets/emmarex/plantdisease"
+      },
+      {
+        "name": "IP102 Insect Pest Dataset",
+        "source": "GitHub",
+        "url": "https://github.com/vis-ac/IP102"
+      },
+      {
+        "name": "iNaturalist Species Dataset",
+        "source": "Kaggle",
+        "url": "https://www.kaggle.com/c/inaturalist-2021"
+      }
+    ],
+    "algorithms": [
+      "Custom Convolutional Neural Network (CNN)",
+      "ResNet-50 (Transfer Learning)",
+      "EfficientNet-B0 / B4",
+      "MobileNetV3 (Lightweight Edge Model)",
+      "Vision Transformer (ViT-Base)"
+    ],
+    "preprocessingSteps": [
+      "Resize images to fixed dimensions (e.g., 224x224)",
+      "Normalize pixel values using ImageNet mean and standard deviation",
+      "Apply Data Augmentation: Random Flip, Rotation, Color Jitter, Zoom",
+      "Split dataset into Train, Validation, and Test sets (70/15/15)",
+      "Convert labels to One-Hot Encoded vectors"
+    ],
+    "featureEngineeringIdeas": [
+      "Color Channel Histogram statistics (RGB distribution features)",
+      "Leaf Surface Texture metrics (Gray-Level Co-occurrence Matrix GLCM)",
+      "Contour and Bounding Box area ratio",
+      "Background Subtraction / Leaf Segmentation Masking",
+      "Deep Feature Embeddings from Pre-trained Backbone layers"
+    ],
+    "evaluationMetrics": [
+      "Top-1 & Top-5 Accuracy",
+      "Macro F1-Score across all plant disease classes",
+      "Per-Class Precision & Recall",
+      "Confusion Matrix Heatmap",
+      "Inference Latency (Milliseconds per Image)"
+    ],
+    "visualizationSuggestions": [
+      "Sample Augmented Image Grid display",
+      "Class Distribution Bar Chart (checking class imbalance)",
+      "Grad-CAM Heatmap overlay showing model attention regions",
+      "Training & Validation Loss/Accuracy Epoch Curves",
+      "Normalized Confusion Matrix for multi-class classification"
+    ],
+    "roadmap": [
+      "Download PlantVillage dataset and structure into class folders",
+      "Set up PyTorch/TensorFlow data loaders with data augmentation",
+      "Perform EDA: check resolution, channel stats, and class balance",
+      "Train a baseline custom CNN model",
+      "Fine-tune pre-trained ResNet-50 and EfficientNet models using Transfer Learning",
+      "Generate Grad-CAM visual heatmaps to verify focus on diseased leaf areas",
+      "Export model to ONNX runtime and evaluate inference speed"
+    ]
+  }
+}
