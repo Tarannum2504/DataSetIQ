@@ -17,12 +17,12 @@ import { EmptyState } from "@/components/EmptyState";
 import { AlertCircle, X } from "lucide-react";
 
 const TABS: TabItem[] = [
-  { id: "overview", label: "📋 Overview" },
-  { id: "datasets", label: "📊 Datasets" },
-  { id: "algorithms", label: "🤖 Algorithms" },
-  { id: "preprocessing", label: "🧹 Preprocessing & Features" },
-  { id: "evaluation", label: "📈 Evaluation & Visualization" },
-  { id: "roadmap", label: "🗺️ Roadmap" },
+  { id: "overview", label: "Overview" },
+  { id: "datasets", label: "Datasets" },
+  { id: "algorithms", label: "Algorithms" },
+  { id: "preprocessing", label: "Preprocessing & Features" },
+  { id: "evaluation", label: "Evaluation & Visualization" },
+  { id: "roadmap", label: "Roadmap" },
 ];
 
 export default function Home() {
@@ -61,22 +61,23 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen py-10 px-4 sm:px-6 lg:px-8 bg-blueprint-grid">
       <div className="max-w-4xl mx-auto space-y-8">
-        {/* Header / Hero */}
+        {/* Mission Control Header */}
         <div className="space-y-2">
-          <span className="text-xs font-mono font-bold tracking-widest text-[var(--accent-primary)] uppercase block">
-            &gt; AI PROJECT PLANNER
-          </span>
-          <h1 className="text-3xl sm:text-5xl font-display font-bold text-[var(--text-primary)] tracking-tight">
+          <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-primary)]">
+            <span>&gt;</span>
+            <span className="uppercase tracking-widest font-semibold">AI Project Planner</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-primary)] tracking-tight">
             DataSetIQ
           </h1>
-          <p className="text-sm sm:text-base font-sans text-[var(--text-muted)] max-w-2xl leading-relaxed">
+          <p className="text-sm text-[var(--text-muted)] max-w-2xl leading-relaxed">
             Engineered instrument panel for machine learning project scoping. Turn raw ideas into validated dataset recommendations, model architectures, and implementation roadmaps.
           </p>
         </div>
 
-        {/* Input Form & Example Chips */}
+        {/* Input Form & Preset Templates */}
         <ProjectInput
           value={projectIdea}
           onChange={setProjectIdea}
@@ -86,7 +87,7 @@ export default function Home() {
 
         {/* Dismissible Error Banner */}
         {error && (
-          <div className="bg-[var(--bg-surface)] border border-[var(--accent-secondary)] text-[var(--accent-secondary)] px-4 py-3 rounded-md flex items-center justify-between shadow-none font-mono text-xs">
+          <div className="bg-[var(--bg-surface)] border border-[var(--accent-secondary)] text-[var(--accent-secondary)] px-4 py-3 rounded-md flex items-center justify-between shadow-none text-xs font-mono">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-[var(--accent-secondary)] flex-shrink-0" />
               <p>{error}</p>
@@ -102,7 +103,7 @@ export default function Home() {
         )}
 
         {/* Loading Spinner */}
-        {loading && <Spinner label="Synthesizing AI project architecture..." />}
+        {loading && <Spinner label="SYNTHESIZING_PROJECT_SCOPE..." />}
 
         {/* Empty State (Before Generation) */}
         {!result && !loading && <EmptyState />}

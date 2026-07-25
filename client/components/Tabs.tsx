@@ -7,13 +7,13 @@ import {
   Cpu,
   Wrench,
   BarChart3,
-  GitCommit,
-  LucideIcon,
+  GitBranch,
 } from "lucide-react";
 
 export interface TabItem {
   id: string;
   label: string;
+  icon?: string;
 }
 
 interface TabsProps {
@@ -22,13 +22,13 @@ interface TabsProps {
   onTabChange: (id: string) => void;
 }
 
-const TAB_ICONS: Record<string, LucideIcon> = {
-  overview: LayoutDashboard,
-  datasets: Database,
-  algorithms: Cpu,
-  preprocessing: Wrench,
-  evaluation: BarChart3,
-  roadmap: GitCommit,
+const TAB_ICONS: Record<string, React.ReactNode> = {
+  overview: <LayoutDashboard className="w-4 h-4" />,
+  datasets: <Database className="w-4 h-4" />,
+  algorithms: <Cpu className="w-4 h-4" />,
+  preprocessing: <Wrench className="w-4 h-4" />,
+  evaluation: <BarChart3 className="w-4 h-4" />,
+  roadmap: <GitBranch className="w-4 h-4" />,
 };
 
 export const Tabs: React.FC<TabsProps> = ({
@@ -41,25 +41,24 @@ export const Tabs: React.FC<TabsProps> = ({
       <nav className="flex space-x-6 min-w-max" aria-label="Tabs">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
-          const Icon = TAB_ICONS[tab.id] || LayoutDashboard;
-          const cleanLabel = tab.label.replace(/^[\u1F300-\u1F9FF\u2600-\u26FF]\s*/, "");
+          const icon = TAB_ICONS[tab.id];
 
           return (
             <button
               key={tab.id}
               onClick={() => onTabChange(tab.id)}
-              className={`pb-3 font-display font-medium text-xs sm:text-sm tracking-wide transition-all relative flex items-center gap-2 ${
+              className={`pb-3 text-sm font-medium transition-all relative flex items-center gap-2 ${
                 isActive
-                  ? "text-[var(--text-primary)] font-bold border-b-2 border-[var(--accent-primary)]"
+                  ? "text-[var(--accent-primary)] font-semibold border-b-2 border-[var(--accent-primary)]"
                   : "text-[var(--text-muted)] hover:text-[var(--text-primary)] border-b-2 border-transparent"
               }`}
             >
-              <Icon
-                className={`w-4 h-4 ${
-                  isActive ? "text-[var(--accent-primary)]" : "text-[var(--text-dim)]"
-                }`}
-              />
-              {cleanLabel}
+              {icon && (
+                <span className={isActive ? "text-[var(--accent-primary)]" : "text-[var(--text-muted)]"}>
+                  {icon}
+                </span>
+              )}
+              <span>{tab.label}</span>
             </button>
           );
         })}
