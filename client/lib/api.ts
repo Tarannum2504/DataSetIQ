@@ -51,8 +51,14 @@ export async function getRecommendation(
       throw error;
     }
     console.error("Network or API error:", error);
+    const targetUrl = getBaseUrl();
+    if (targetUrl.includes("localhost")) {
+      throw new RecommendationError(
+        `Can't reach backend server (${targetUrl}). Please deploy the Express server and set NEXT_PUBLIC_API_URL in Netlify Environment Variables.`
+      );
+    }
     throw new RecommendationError(
-      "Can't reach the server. Please check if the backend server is running."
+      `Can't reach backend server at ${targetUrl}. Please check if the server is running.`
     );
   }
 }
